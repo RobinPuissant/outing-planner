@@ -1,0 +1,56 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Ensure app icons exist
+        run: |
+          mkdir -p assets
+          if [ ! -f assets/adaptive-icon.png ] || [ ! -f assets/icon.png ]; then
+            node -e '
+              const fs = require("fs");
+              const png1x1 = Buffer.from(
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+                "base64"
+              );
+              if (!fs.existsSync("assets/icon.png")) fs.writeFileSync("assets/icon.png", png1x1);
+              if (!fs.existsSync("assets/adaptive-icon.png")) fs.writeFileSync("assets/adaptive-icon.png", png1x1);
+            '
+          fi
+
+      - name: Expo prebuild Android
+        run: npx expo prebuild --platform android --non-interactive
+
+      - name: Build release APK
+        working-directory: android
+        run: ./gradlew assembleRelease
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: outing-planner-release-apk
+          path: android/app/build/outputs/apk/release/*.apk
