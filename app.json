@@ -1,4 +1,4 @@
-{
+﻿{
   "expo": {
     "name": "Sorties Potes",
     "slug": "outing-planner",
@@ -6,9 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "splash": {
-      "backgroundColor": "#090D1A"
-    },
+    "splash": { "backgroundColor": "#090D1A" },
     "android": {
       "package": "com.robinpuissant.outingplanner",
       "versionCode": 3,
@@ -18,7 +16,14 @@
       }
     },
     "plugins": [
-      "expo-build-properties"
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "1.9.25"
+          }
+        }
+      ]
     ]
   }
 }
