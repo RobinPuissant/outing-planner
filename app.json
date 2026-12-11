@@ -6,7 +6,9 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "splash": { "backgroundColor": "#090D1A" },
+    "splash": {
+      "backgroundColor": "#090D1A"
+    },
     "android": {
       "package": "com.robinpuissant.outingplanner",
       "versionCode": 3,
@@ -14,6 +16,9 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#090D1A"
       }
-    }
+    },
+    "plugins": [
+      "expo-build-properties"
+    ]
   }
 }
